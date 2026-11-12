@@ -1,0 +1,13 @@
+{
+  "description": "First end-to-end test of jira-sf: create a Task on the SCRUM board",
+  "method": "POST",
+  "path": "/rest/api/3/issue",
+  "body": {
+    "fields": {
+      "project": { "key": "SCRUM" },
+      "issuetype": { "name": "Task" },
+      "summary": "Hello from jira-sf (created by GitHub Actions on merge)",
+      "labels": ["jira-sf"]
+    }
+  }
+}
