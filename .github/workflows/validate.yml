@@ -11,9 +11,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 24
       - run: npm test
       - name: Validate change files (no Jira credentials used)
         run: node scripts/jira-apply.mjs --validate
+
+      # Backup guard for agent-authored PRs: they may only ADD change files and add/edit docs.
+      - name: Factory PRs may only add change files or edit docs
+        if: startsWith(github.head_ref, 'factory/')
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          bad=$(git diff --name-status "$BASE_SHA"...HEAD | awk '
+            ($1 == "A" && $2 ~ /^changes\/[^\/]+\.json$/) { next }
+            (($1 == "A" || $1 == "M") && $2 ~ /^docs\//) { next }
+            { print }')
+          if [ -n "$bad" ]; then
+            echo "Factory PRs may only add changes/*.json or add/edit docs/. Not allowed:"
+            echo "$bad"
+            exit 1
+          fi
+          echo "Factory PR touches only allowed paths."
