@@ -1,0 +1,12 @@
+{
+  "description": "Example: comment on an existing SCRUM issue",
+  "method": "POST",
+  "path": "/rest/api/3/issue/SCRUM-1/comment",
+  "body": {
+    "body": {
+      "type": "doc",
+      "version": 1,
+      "content": [{ "type": "paragraph", "content": [{ "type": "text", "text": "Applied by jira-sf." }] }]
+    }
+  }
+}

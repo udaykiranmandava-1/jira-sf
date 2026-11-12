@@ -1,0 +1,13 @@
+{
+  "description": "Example: create a task on the SCRUM board",
+  "method": "POST",
+  "path": "/rest/api/3/issue",
+  "body": {
+    "fields": {
+      "project": { "key": "SCRUM" },
+      "issuetype": { "name": "Task" },
+      "summary": "Set up payment retry alerts",
+      "labels": ["jira-sf"]
+    }
+  }
+}

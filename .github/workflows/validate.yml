@@ -1,0 +1,19 @@
+name: Validate Jira changes
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm test
+      - name: Validate change files (no Jira credentials used)
+        run: node scripts/jira-apply.mjs --validate

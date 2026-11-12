@@ -1,0 +1,4 @@
+{
+  "allowedProjects": ["SCRUM"],
+  "allowedHostSuffix": ".atlassian.net"
+}

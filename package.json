@@ -1,0 +1,14 @@
+{
+  "name": "jira-sf",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Jira changes as code: one JSON file per Jira REST call, applied by GitHub Actions on merge",
+  "scripts": {
+    "test": "node --test",
+    "validate": "node scripts/jira-apply.mjs --validate"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
