@@ -1,0 +1,22 @@
+{
+  "description": "Leave an audit comment on SCRUM-5 explaining the story point change.",
+  "method": "POST",
+  "path": "/rest/api/3/issue/SCRUM-5/comment",
+  "body": {
+    "body": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Story point estimate changed from -1 to 3 by jira-sf (changes/02-SCRUM-5-story-points.json). Negative estimates were blocking metric ingestion into Redshift."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

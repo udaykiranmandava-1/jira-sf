@@ -1,0 +1,10 @@
+{
+  "description": "SCRUM-5 has -1 story points, which blocks metric ingestion into Redshift. Set it to a positive estimate (3).",
+  "method": "PUT",
+  "path": "/rest/api/3/issue/SCRUM-5",
+  "body": {
+    "fields": {
+      "customfield_10016": 3
+    }
+  }
+}
