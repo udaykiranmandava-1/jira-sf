@@ -11,7 +11,8 @@ Turn the request into **new** change files. Do nothing else.
 1. Read the ticket. Identify every concrete Jira change it asks for (issue keys, fields, values).
 2. For each change, add one file `changes/NN-<ISSUE-KEY>-<short-slug>.json`, where `NN` continues the
    numbering after the highest existing file in `changes/` (e.g. after `03-…`, use `04-…`, `05-…`).
-   Files are applied in name order.
+   Files are applied in name order. Add a file for each requested change even if an older file in
+   `changes/` already made it (see Hard rules: old files never run again).
 3. If the request names a request ticket (the ticket you were handed), finish with one comment file on
    that ticket summarizing what the PR changes, e.g. `changes/06-SCRUM-7-comment.json`.
 4. If part of the request **cannot** be done with the allowed calls below (for example global Jira
@@ -21,6 +22,11 @@ Turn the request into **new** change files. Do nothing else.
 
 ## Hard rules
 
+- **Existing change files are history, not Jira's current state.** Each file is applied exactly once,
+  when the PR that adds it merges, and never again. Jira may have changed since (for example, someone
+  set a value back). For every change a ticket asks for, **always add a new change file**, even if an
+  older file in `changes/` made the same change. Never skip a change because an older file exists, and
+  never write in a comment or PR that a value "is already set" — you cannot see Jira from here.
 - **Only add** files in `changes/`, and add or edit files in `docs/`. Never modify or delete existing
   change files, and never touch `scripts/`, `.github/`, `test/`, `jira-sf.config.json`, `package.json`
   or this file. CI fails factory pull requests that do.
