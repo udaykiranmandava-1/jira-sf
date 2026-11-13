@@ -1,0 +1,31 @@
+{
+  "description": "Close the loop on request ticket SCRUM-3: comment that the SCRUM-5 story point correction to 3 is reissued by changes/05-SCRUM-5-story-points-retry.json and that global prevention of negative values still needs a Jira admin per the runbook.",
+  "method": "POST",
+  "path": "/rest/api/3/issue/SCRUM-3/comment",
+  "body": {
+    "body": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "SCRUM-5 was reported as still having -1 story points, so the correction is reissued: changes/05-SCRUM-5-story-points-retry.json sets SCRUM-5's story point estimate (customfield_10016) to 3 when this PR merges, unblocking metric ingestion into Redshift."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Preventing negative story point values globally cannot be done through the allowed Jira REST calls. A Jira admin must follow docs/runbooks/negative-story-points.md, which recommends an Automation rule that resets negative estimates and asks for a positive value."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
