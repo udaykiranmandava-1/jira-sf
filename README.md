@@ -1,5 +1,7 @@
 # jira-sf
 
+> **Agents and contributors: read [AGENTS.md](AGENTS.md) first.** Field IDs are in [docs/jira-fields.md](docs/jira-fields.md).
+
 Jira changes as code. A pull request adds one JSON file per Jira REST call under `changes/`.
 When the PR is merged, a GitHub Action sends **only the files that merge added** to Jira.
 
