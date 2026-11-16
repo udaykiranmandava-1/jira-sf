@@ -1,0 +1,22 @@
+{
+  "description": "Leave an audit comment on request ticket SCRUM-7 summarizing the SCRUM-6 story point correction made by this PR.",
+  "method": "POST",
+  "path": "/rest/api/3/issue/SCRUM-7/comment",
+  "body": {
+    "body": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "When this PR merges, changes/07-SCRUM-6-story-points.json sets the story point estimate on SCRUM-6 to 5, correcting the reported -2 estimate that was blocking work."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
