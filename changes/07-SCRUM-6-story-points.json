@@ -1,0 +1,10 @@
+{
+  "description": "SCRUM-6 is reported to have -2 story points, which is blocking work (requested in SCRUM-7). Set the story point estimate to 5.",
+  "method": "PUT",
+  "path": "/rest/api/3/issue/SCRUM-6",
+  "body": {
+    "fields": {
+      "customfield_10016": 5
+    }
+  }
+}
