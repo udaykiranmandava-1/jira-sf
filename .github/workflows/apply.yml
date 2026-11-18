@@ -3,10 +3,11 @@ name: Apply Jira changes
 on:
   push:
     branches: [main]
-    paths: ["changes/**"]
+    paths: ["changes/**", "confluence/pages/**"]
 
 permissions:
-  contents: read
+  # write: to refresh the Confluence mirror after applying (committed with [skip ci]).
+  contents: write
 
 # Never run two applies at once, and never cancel one halfway.
 concurrency:
@@ -39,6 +40,19 @@ jobs:
           files=$(git diff --diff-filter=A --name-only "$BEFORE" "$AFTER" -- 'changes/*.json' | sort | tr '\n' ' ')
           echo "Added change files: ${files:-none}"
           echo "files=$files" >> "$GITHUB_OUTPUT"
+          pages=$(git diff --diff-filter=AM --name-only "$BEFORE" "$AFTER" -- 'confluence/pages/*.xhtml' | xargs -r -n1 basename | sed 's/\.xhtml$//' | sort | tr '\n' ' ')
+          echo "Changed Confluence pages: ${pages:-none}"
+          echo "pages=$pages" >> "$GITHUB_OUTPUT"
+
+      # Pages first, so a closing Jira comment in the same PR is posted after the page is updated.
+      - name: Apply to Confluence
+        if: steps.added.outputs.pages != ''
+        env:
+          JIRA_BASE_URL: ${{ vars.JIRA_BASE_URL }}
+          JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+          JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+          PAGES: ${{ steps.added.outputs.pages }}
+        run: node scripts/confluence.mjs apply $PAGES
 
       - name: Apply to Jira
         if: steps.added.outputs.files != ''
@@ -48,3 +62,13 @@ jobs:
           JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
           FILES: ${{ steps.added.outputs.files }}
         run: node scripts/jira-apply.mjs --apply $FILES
+
+      - name: Refresh the Confluence mirror
+        if: always() && steps.added.outputs.pages != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add confluence/pages
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "chore(confluence): refresh mirror after apply [skip ci]"
+          git pull --rebase && git push

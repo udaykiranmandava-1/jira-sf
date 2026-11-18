@@ -27,13 +27,36 @@ Turn the request into **new** change files. Do nothing else.
   set a value back). For every change a ticket asks for, **always add a new change file**, even if an
   older file in `changes/` made the same change. Never skip a change because an older file exists, and
   never write in a comment or PR that a value "is already set" — you cannot see Jira from here.
-- **Only add** files in `changes/`, and add or edit files in `docs/`. Never modify or delete existing
+- **Only add** files in `changes/`, edit page bodies in `confluence/pages/*.xhtml`, and add or edit files in `docs/`. Never modify or delete existing
   change files, and never touch `scripts/`, `.github/`, `test/`, `jira-sf.config.json`, `package.json`
   or this file. CI fails factory pull requests that do.
 - Never put a host, URL, email, token or query string in a change file. The runner adds host and auth.
 - You cannot read Jira from here. Use only what the ticket states and the IDs in `docs/jira-fields.md`.
   If a needed ID or value is missing or ambiguous, ask on the ticket instead of guessing.
 - Only projects listed in `jira-sf.config.json` (`allowedProjects`) may be changed.
+
+## Confluence page tickets
+
+Some tickets ask to fix a Confluence page (for example a broken macro). Pages that may be changed are
+**mirrored** in `confluence/pages/`:
+
+- `<pageId>.xhtml` is the page body in Confluence storage format. **This is the only file you edit.**
+- `<pageId>.json` holds the page title, space and the version the mirror was taken from. Never edit it.
+
+When merged, the changed `.xhtml` is uploaded as the next page version. The upload is refused if
+someone edited the page after it was mirrored, so a stale mirror cannot overwrite their work.
+
+Rules:
+
+1. Find the page by the URL or title in the ticket. The page ID is the number in its URL
+   (`…/pages/<pageId>/…`). If the page is not mirrored in `confluence/pages/`, do not create it:
+   ask on the ticket for someone to run the **Sync Confluence page** workflow for that page ID.
+2. Change only what the ticket asks for, typically one macro or its parameters. Keep every other
+   line of the `.xhtml` byte-for-byte identical so the pull request diff shows only the fix.
+3. Macros look like `<ac:structured-macro ac:name="…"> … <ac:parameter ac:name="…">value</ac:parameter> …`.
+   For the built-in Jira issues macro (`ac:name="jira"`), the query is in the `jqlQuery` parameter.
+4. Close the loop with a comment change file on the request ticket, as for Jira changes, saying which
+   page and macro the PR changes.
 
 ## Change file format
 
