@@ -27,10 +27,26 @@ merge to main                          →  apply.yml (environment "jira") → J
 - Files are applied once, when the PR that adds them merges. Editing or re-merging an old file does nothing; add a new file instead.
 - Examples: `docs/examples/` (never applied).
 
+## Confluence pages
+
+Pages that may be changed are mirrored in `confluence/pages/` (`<pageId>.xhtml` body in storage format,
+`<pageId>.json` title, space and mirrored version). Only spaces in `allowedConfluenceSpaces`
+(`jira-sf.config.json`) can be mirrored or changed.
+
+```
+Actions → "Sync Confluence page" → Run workflow (page ID)   →  mirror committed to main [skip ci]
+PR edits confluence/pages/<pageId>.xhtml                     →  validate.yml
+merge to main                                                →  apply.yml uploads the next page version,
+                                                                 refusing if the live page changed since the mirror
+```
+
+After a successful apply the mirror is refreshed automatically.
+
 ## Commands
 
 ```
 npm test                                   # unit tests + every example/change file is valid
+node scripts/confluence.mjs validate       # validate mirrored Confluence pages
 node scripts/jira-apply.mjs --validate     # validate all changes/*.json
 ```
 
