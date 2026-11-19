@@ -13,8 +13,13 @@ Turn the request into **new** change files. Do nothing else.
    numbering after the highest existing file in `changes/` (e.g. after `03-…`, use `04-…`, `05-…`).
    Files are applied in name order. Add a file for each requested change even if an older file in
    `changes/` already made it (see Hard rules: old files never run again).
-3. If the request names a request ticket (the ticket you were handed), finish with one comment file on
-   that ticket summarizing what the PR changes, e.g. `changes/06-SCRUM-7-comment.json`.
+3. If the request names a request ticket (the ticket you were handed), finish with two files on that
+   ticket, numbered after all other change files so they apply last:
+   - one comment file summarizing what the PR changes, e.g. `changes/06-SCRUM-7-comment.json`;
+   - one label file that adds `factory-applied`, so the ticket shows the change is live only once the
+     PR has merged and been applied, e.g. `changes/07-SCRUM-7-applied-label.json`. Use the "add" form so
+     existing labels are kept (see `docs/examples/add-label.json`):
+     `{ "method": "PUT", "path": "/rest/api/3/issue/SCRUM-7", "body": { "update": { "labels": [ { "add": "factory-applied" } ] } } }`
 4. If part of the request **cannot** be done with the allowed calls below (for example global Jira
    configuration, workflows, permissions, field settings), do not try. Write
    `docs/runbooks/<ISSUE-KEY>-<short-slug>.md` explaining what a Jira admin must do, and say so in the PR.
@@ -60,8 +65,8 @@ Rules:
    `data-datasource` attribute (HTML-escaped JSON, e.g. `&quot;jql&quot;:&quot;project = OLDPROJ&quot;`).
    **Change the value everywhere it appears in that element**, using the same encoding as the
    surrounding text, so every copy agrees. Do not change anything else.
-4. Close the loop with a comment change file on the request ticket, as for Jira changes, saying which
-   page and what the PR changes.
+4. Close the loop on the request ticket as for Jira changes: a comment file saying which page and what
+   the PR changes, then the `factory-applied` label file.
 
 ## Change file format
 
