@@ -1,0 +1,22 @@
+{
+  "description": "Leave an audit comment on request ticket SCRUM-12 summarizing the PT-1 story point correction made by this PR.",
+  "method": "POST",
+  "path": "/rest/api/3/issue/SCRUM-12/comment",
+  "body": {
+    "body": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "When this PR merges, changes/12-PT-1-story-points.json sets the story point estimate on PT-1 to 3, correcting the reported -1 estimate that was blocking metric ingestion into Redshift."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
