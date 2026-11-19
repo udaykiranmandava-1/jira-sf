@@ -1,0 +1,22 @@
+{
+  "description": "Leave an audit comment on request ticket SCRUM-15 explaining the Team Dashboard Jira query fix in this PR.",
+  "method": "POST",
+  "path": "/rest/api/3/issue/SCRUM-15/comment",
+  "body": {
+    "body": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "When this PR merges, jira-sf updates the Jira work items table on the Team Dashboard page (confluence/pages/393217.xhtml): its query changes from the removed project OLDPROJ to 'project = SCRUM ORDER BY key', so the table shows SCRUM work items."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
