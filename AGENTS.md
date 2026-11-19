@@ -53,10 +53,15 @@ Rules:
    ask on the ticket for someone to run the **Sync Confluence page** workflow for that page ID.
 2. Change only what the ticket asks for, typically one macro or its parameters. Keep every other
    line of the `.xhtml` byte-for-byte identical so the pull request diff shows only the fix.
-3. Macros look like `<ac:structured-macro ac:name="…"> … <ac:parameter ac:name="…">value</ac:parameter> …`.
-   For the built-in Jira issues macro (`ac:name="jira"`), the query is in the `jqlQuery` parameter.
+3. Find the element the ticket refers to by what it currently contains (for example the old JQL, a
+   project key or a filter). Confluence stores the same setting in different shapes, for example a
+   classic macro (`<ac:structured-macro …><ac:parameter ac:name="jqlQuery">…`) or a Jira smart card,
+   where the query appears in a link URL (URL-encoded, e.g. `project%20%3D%20OLDPROJ`) **and** inside a
+   `data-datasource` attribute (HTML-escaped JSON, e.g. `&quot;jql&quot;:&quot;project = OLDPROJ&quot;`).
+   **Change the value everywhere it appears in that element**, using the same encoding as the
+   surrounding text, so every copy agrees. Do not change anything else.
 4. Close the loop with a comment change file on the request ticket, as for Jira changes, saying which
-   page and macro the PR changes.
+   page and what the PR changes.
 
 ## Change file format
 
