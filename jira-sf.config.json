@@ -1,5 +1,5 @@
 {
-  "allowedProjects": ["SCRUM"],
+  "allowedProjects": ["SCRUM", "PT"],
   "allowedHostSuffix": ".atlassian.net",
   "allowedConfluenceSpaces": ["Demo"]
 }
