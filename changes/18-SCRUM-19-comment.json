@@ -1,0 +1,22 @@
+{
+  "description": "Leave an audit comment on request ticket SCRUM-19 summarizing the PT-3 story point correction in this PR.",
+  "method": "POST",
+  "path": "/rest/api/3/issue/SCRUM-19/comment",
+  "body": {
+    "body": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "When this PR merges, jira-sf sets the story point estimate (customfield_10016) on PT-3 to 3, correcting the reported -1 value so metric ingestion into Redshift is unblocked."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
