@@ -1,0 +1,10 @@
+{
+  "description": "PT-2 is reported to have -1 story points, which is blocking metric ingestion into Redshift (requested in SCRUM-18). Set the story point estimate to 3.",
+  "method": "PUT",
+  "path": "/rest/api/3/issue/PT-2",
+  "body": {
+    "fields": {
+      "customfield_10016": 3
+    }
+  }
+}
