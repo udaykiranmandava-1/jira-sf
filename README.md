@@ -25,6 +25,7 @@ merge to main                          →  apply.yml (environment "jira") → J
 - Allowed calls: create issue, edit issue, add comment, transition issue, create component — only on projects listed in `jira-sf.config.json`.
 - One file = one call. Files are applied in name order, so prefix them if order matters (`01-…`, `02-…`).
 - Files are applied once, when the PR that adds them merges. Editing or re-merging an old file does nothing; add a new file instead.
+- Request tickets are closed with a comment and the label `factory-applied`, both applied on merge, so the label means the change is live.
 - Examples: `docs/examples/` (never applied).
 
 ## Confluence pages

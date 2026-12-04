@@ -1,0 +1,10 @@
+{
+  "description": "Example: mark a request ticket as applied (adds a label, keeps existing labels)",
+  "method": "PUT",
+  "path": "/rest/api/3/issue/SCRUM-1",
+  "body": {
+    "update": {
+      "labels": [{ "add": "factory-applied" }]
+    }
+  }
+}
